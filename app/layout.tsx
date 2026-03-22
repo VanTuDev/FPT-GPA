@@ -35,7 +35,14 @@ export default function RootLayout({
       <head>
         <link rel="apple-touch-icon" href="/logo.png" />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        <div className="aurora">
+          <div className="aurora-blob bg-blue-200 top-[-10%] left-[-10%]" />
+          <div className="aurora-blob bg-purple-200 bottom-[-10%] right-[-10%] [animation-delay:-5s]" />
+          <div className="aurora-blob bg-indigo-200 top-[40%] right-[20%] [animation-delay:-10s]" />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

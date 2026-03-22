@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   LayoutDashboard, BookOpen,
-  Target, MessageCircle, LogOut, Menu, X, ChevronRight,
+  Target, MessageCircle, LogOut, Menu, X, ChevronRight, Award,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { layThongTinSV, xoaTatCa } from "@/lib/storage";
@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { href: "/dashboard", label: "Tổng quan", icon: LayoutDashboard },
   { href: "/dashboard/gpa", label: "Nhập điểm", icon: BookOpen },
   { href: "/dashboard/target", label: "Mục tiêu GPA", icon: Target },
+  { href: "/dashboard/subject-target", label: "Mục tiêu môn", icon: Award },
   { href: "/dashboard/assistant", label: "Chat AI", icon: MessageCircle },
 ];
 
@@ -29,7 +30,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   useEffect(() => {
     setMounted(true);
     const info = layThongTinSV();
-    if (!info) { router.replace("/"); return; }
+    if (!layThongTinSV()) {
+      router.replace("/login");
+      return;
+    }
     setSV(info);
   }, [router]);
 
